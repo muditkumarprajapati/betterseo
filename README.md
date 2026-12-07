@@ -1,8 +1,8 @@
 <div align="center">
 
-![betterseo — Best-practice SEO skill for AI coding agents by Mudit Kumar](assets/cover.jpg)
+![BetterSEO — Best-practice SEO skill for AI coding agents by Mudit Kumar](assets/cover.jpg)
 
-# betterseo
+# BetterSEO
 
 **Best-practice SEO skill for AI coding agents — Claude Code, Codex CLI, Google Antigravity, and any `SKILL.md` / `AGENTS.md` agent.**
 
