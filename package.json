@@ -25,6 +25,7 @@
     "structured-data"
   ],
   "license": "MIT",
+  "author": "Mudit Kumar",
   "engines": {
     "node": ">=18.0.0"
   },

@@ -1,19 +1,38 @@
+<div align="center">
+
+![betterseo — Best-practice SEO skill for AI coding agents by Mudit Kumar](assets/cover.jpg)
+
 # betterseo
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Agent Skills Spec](https://img.shields.io/badge/Agent%20Skills-SKILL.md-purple.svg)](https://agentskills.io)
-[![npm](https://img.shields.io/badge/npm-betterseo-cb3837.svg)](package.json)
-[![Lint](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF.svg)](.github/workflows/lint.yml)
+**Best-practice SEO skill for AI coding agents — Claude Code, Codex CLI, Google Antigravity, and any `SKILL.md` / `AGENTS.md` agent.**
 
-**betterseo** is a cross-agent SEO engineering skill (`SKILL.md` + `AGENTS.md` + scripts + templates) that turns **Claude Code**, **Codex CLI**, **Google Antigravity**, and any `SKILL.md`-compatible coding agent into a standards-compliant SEO engineer.
+[![GitHub stars](https://img.shields.io/github/stars/muditkumarprajapati/betterseo?style=flat-square)](https://github.com/muditkumarprajapati/betterseo/stargazers)
+[![GitHub license](https://img.shields.io/github/license/muditkumarprajapati/betterseo?style=flat-square)](LICENSE)
+[![CI Lint](https://img.shields.io/github/actions/workflow/status/muditkumarprajapati/betterseo/lint.yml?style=flat-square&label=lint)](https://github.com/muditkumarprajapati/betterseo/actions/workflows/lint.yml)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-ff7a00?style=flat-square)](https://agentskills.io)
+[![npm](https://img.shields.io/badge/npm-betterseo-cb3837?style=flat-square)](package.json)
 
-It enforces Google Search Essentials, Core Web Vitals (`LCP`, `INP`, `CLS`), Schema.org JSON-LD, and AI Search / GEO (`llms.txt`)—with zero black-hat tactics and diff-before-overwrite safety.
+[Quick Install](#quick-install) • [Demo](#-betterseo-setup-demo) • [Commands](#commands) • [Manual Install](#manual-install-per-agent) • [Contributing](#contributing)
+
+</div>
+
+---
+
+## What is `betterseo`?
+
+`betterseo` is a cross-agent SEO engineering skill (`SKILL.md` + `AGENTS.md` + Python audit scripts + Schema.org templates) that turns AI coding agents into standards-compliant SEO engineers.
+
+- **Framework-aware**: Auto-detects Next.js (App & Pages Router), Astro, Nuxt, SvelteKit, WordPress, or plain HTML.
+- **Evidence-based**: Every finding cites Google Search Essentials, Core Web Vitals (`LCP`, `INP`, `CLS`), Schema.org, or RFC 9309.
+- **White-hat only**: Never recommends keyword stuffing, hidden text, link schemes, or fake reviews.
+- **Safe by default**: Never overwrites existing files without showing a diff and asking confirmation first.
+- **Progressive disclosure**: Keeps `SKILL.md` lightweight (~115 lines) and loads detailed checklists from `references/` only when needed.
 
 ---
 
 ## Quick Install
 
-### One-Liner (npm / npx)
+### One-Liner (`npx`)
 
 ```bash
 # Auto-detect installed agents and install globally
@@ -23,7 +42,7 @@ npx betterseo
 npx betterseo --project
 ```
 
-### One-Liner (macOS / Linux)
+### macOS / Linux (`curl | bash`)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/muditkumarprajapati/betterseo/main/install.sh | bash
@@ -37,9 +56,11 @@ cd betterseo
 .\install.ps1
 ```
 
+> **Tip:** Both `install.sh` and `install.ps1` support `--project` / `-Project`, `--agent` / `-Agent <auto|claude|codex|antigravity|all>`, and `--dry-run` / `-DryRun`.
+
 ---
 
-## Demo: `/betterseo setup`
+## `/betterseo setup` Demo
 
 Type `/betterseo setup` in your agent's terminal:
 
@@ -71,14 +92,14 @@ Wrote SEO-REPORT.md (1 Critical, 2 High, 3 Medium, 1 Low)
 
 ## Commands
 
-| Command | What It Does |
+| Command | Description |
 | :--- | :--- |
-| `/betterseo setup` | Detects framework, asks 5 short questions, writes `betterseo.config.json`, sets up `robots.txt`, sitemap, canonicals, meta/OG/Twitter, JSON-LD, `llms.txt`, 404 check, and writes `SEO-REPORT.md`. |
-| `/betterseo audit` | Audits the local project or a live URL (`scripts/audit.py` + `sitemap_check.py`) and groups issues by severity with citations. |
-| `/betterseo fix` | Walks through prioritized fixes (`Critical` -> `Low`), showing diffs and asking confirmation before editing any existing file. |
-| `/betterseo keywords` | Maps primary/secondary/long-tail keywords to search intent and identifies cannibalization risks. |
-| `/betterseo schema` | Generates or audits Schema.org JSON-LD (`Article`, `Product`, `FAQPage`, `LocalBusiness`, `Organization`). |
-| `/betterseo report` | Generates or refreshes `SEO-REPORT.md` with executive summary and prioritized action items. |
+| `/betterseo setup` | Detects framework, asks 5 short questions, writes `betterseo.config.json`, sets up `robots.txt`, sitemap, canonicals, meta/OG/Twitter, JSON-LD, `llms.txt`, 404/redirect check, and generates `SEO-REPORT.md`. |
+| `/betterseo audit` | Audits a local project directory or live `https://` URL using `scripts/audit.py` and `scripts/sitemap_check.py`, reporting issues by severity with citations. |
+| `/betterseo fix` | Walks through prioritized fixes (`Critical` → `High` → `Medium` → `Low`), showing diffs and asking confirmation before editing existing files. |
+| `/betterseo keywords` | Maps primary, secondary, and long-tail keywords to search intent and flags cannibalization risks. |
+| `/betterseo schema` | Generates or audits valid Schema.org JSON-LD (`Article`, `Product`, `FAQPage`, `LocalBusiness`, `Organization`, `BreadcrumbList`). |
+| `/betterseo report` | Generates or refreshes `SEO-REPORT.md` with an executive summary and prioritized action items. |
 
 ---
 
@@ -97,6 +118,12 @@ Wrote SEO-REPORT.md (1 Critical, 2 High, 3 Medium, 1 Low)
 ## High (2)
 - **[On-Page]** `src/pages/pricing.html` — Missing <meta name="description">. *(Ref: Google Search Essentials: Snippets)*
 - **[Technical]** `src/pages/pricing.html` — Missing <link rel="canonical"> tag. *(Ref: Google Search: Consolidate Duplicate URLs)*
+
+## Medium (1)
+- **[Structured Data]** `src/pages/pricing.html` — No JSON-LD structured data detected. *(Ref: Google Search: Intro to Structured Data)*
+
+## Low (1)
+- **[AI Search (GEO)]** `.` — No llms.txt found in project/public root. *(Ref: llmstxt.org)*
 ```
 
 ---
@@ -117,12 +144,34 @@ Wrote SEO-REPORT.md (1 Critical, 2 High, 3 Medium, 1 Low)
 
 ---
 
+## Repository Structure
+
+```text
+betterseo/
+├── assets/cover.jpg
+├── bin/cli.js                  # npx / npm CLI entry point
+├── install.sh                  # macOS / Linux installer
+├── install.ps1                 # Windows PowerShell installer
+├── skills/betterseo/
+│   ├── SKILL.md                # Core cross-agent skill instructions
+│   ├── references/             # Progressive-disclosure SEO guides
+│   ├── scripts/                # audit.py & sitemap_check.py (stdlib only)
+│   └── templates/              # robots.txt, sitemap.xml, JSON-LD schemas
+├── adapters/
+│   ├── claude/                 # Claude Code skill + slash command + CLAUDE.md
+│   ├── codex/                  # Codex CLI AGENTS.md + skill
+│   └── antigravity/            # Antigravity skill + compatibility workflow
+└── .github/workflows/lint.yml
+```
+
+---
+
 ## Contributing
 
-1. Fork the repo and create a feature branch.
+1. Fork the repository and create a feature branch.
 2. Keep `skills/betterseo/SKILL.md` under 500 lines; put detailed guidance in `skills/betterseo/references/`.
-3. Cite official docs (Google Search Essentials, web.dev, Schema.org, RFCs) for every rule.
-4. Run CI checks locally before opening a PR:
+3. Cite official documentation (Google Search Essentials, web.dev, Schema.org, RFCs) for every rule.
+4. Run the local validation checks before opening a PR:
    ```bash
    python3 -m py_compile skills/betterseo/scripts/*.py
    node --check bin/cli.js
@@ -131,4 +180,4 @@ Wrote SEO-REPORT.md (1 Critical, 2 High, 3 Medium, 1 Low)
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Mudit Kumar
