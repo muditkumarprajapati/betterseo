@@ -26,13 +26,13 @@ npx betterseo --project
 ### One-Liner (macOS / Linux)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<your-username>/betterseo/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/muditkumarprajapati/betterseo/main/install.sh | bash
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/<your-username>/betterseo.git
+git clone https://github.com/muditkumarprajapati/betterseo.git
 cd betterseo
 .\install.ps1
 ```

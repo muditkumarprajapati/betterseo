@@ -5,7 +5,7 @@ PROJECT_INSTALL=false
 TARGET_DIR="$(pwd)"
 AGENT_FILTER="auto"
 DRY_RUN=false
-REPO_URL="${BETTERSEO_REPO:-https://github.com/betterseo/betterseo.git}"
+REPO_URL="${BETTERSEO_REPO:-https://github.com/muditkumarprajapati/betterseo.git}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
