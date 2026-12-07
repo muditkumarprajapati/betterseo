@@ -1,0 +1,51 @@
+name: Lint & Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate SKILL.md frontmatter and length
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          skill = Path("skills/betterseo/SKILL.md").read_text(encoding="utf-8")
+          lines = skill.splitlines()
+          assert len(lines) < 500, f"SKILL.md too long: {len(lines)} lines"
+          assert skill.startswith("---\n"), "Missing YAML frontmatter"
+          assert "name: betterseo" in skill, "Missing name: betterseo"
+          assert "description:" in skill, "Missing description"
+          print(f"SKILL.md OK ({len(lines)} lines)")
+          EOF
+
+      - name: Validate JSON templates & package.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+          for p in [Path("package.json"), *Path("skills/betterseo/templates").glob("*.json")]:
+              json.loads(p.read_text(encoding="utf-8"))
+              print(f"JSON OK: {p}")
+          EOF
+
+      - name: Syntax-check Python scripts, Node CLI, and install.sh
+        run: |
+          python3 -m py_compile skills/betterseo/scripts/audit.py skills/betterseo/scripts/sitemap_check.py
+          node --check bin/cli.js
+          bash -n install.sh
+          node bin/cli.js install --dry-run --agent all

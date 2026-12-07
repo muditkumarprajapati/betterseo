@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Exact question visible on the page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Complete, accurate answer visible on the page."
+      }
+    }
+  ]
+}

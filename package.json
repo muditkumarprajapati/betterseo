@@ -1,0 +1,39 @@
+{
+  "name": "betterseo",
+  "version": "1.0.0",
+  "description": "Cross-agent SEO skill for Claude Code, Codex CLI, and Google Antigravity (/betterseo setup, audit, fix, keywords, schema, report).",
+  "bin": {
+    "betterseo": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "adapters/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "seo",
+    "agent-skills",
+    "claude-code",
+    "codex-cli",
+    "antigravity",
+    "skill-md",
+    "agents-md",
+    "llms-txt",
+    "core-web-vitals",
+    "structured-data"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/betterseo/betterseo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/betterseo/betterseo/issues"
+  },
+  "homepage": "https://github.com/betterseo/betterseo#readme"
+}

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block internal/admin or search result paths if applicable
+# Disallow: /api/
+# Disallow: /admin/
+# Disallow: /search
+
+Sitemap: https://example.com/sitemap.xml
